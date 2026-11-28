@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shy Safari Cinematic</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Die Safari-Bühne füllt den gesamten Bildschirm -->
+    <div id="safari-stage" class="theme-savanna">
+        
+        <!-- Spezialeffekte-Ebene im Hintergrund -->
+        <div class="fx-layer">
+            <div class="space-stars"></div>
+            <div class="ocean-bubbles">
+                <div class="bubble b1"></div><div class="bubble b2"></div><div class="bubble b3"></div>
+            </div>
+            <div class="god-rays"></div>
+        </div>
+
+        <!-- Himmel-Elemente -->
+        <div class="sky-elements">
+            <div class="sun"></div>
+            <div class="cloud cloud-1"></div>
+            <div class="cloud cloud-2"></div>
+        </div>
+
+        <!-- Dschungel-Elemente (Bäume links/rechts und Lianen von oben) -->
+        <div class="jungle-elements">
+            <div class="jungle-tree left-tree"></div>
+            <div class="jungle-tree right-tree"></div>
+            <div class="liana liana-1"></div>
+            <div class="liana liana-2"></div>
+            <div class="liana liana-3"></div>
+        </div>
+
+        <!-- Landschaft im Hintergrund & Boden -->
+        <div class="landscape-elements">
+            <div class="back-mountains"></div>
+            <div class="foreground-ground"></div>
+        </div>
+    </div>
+
+    <!-- Schwebendes Kontrollzentrum (Overlay) oben links -->
+    <div class="control-overlay">
+        <h2>Shy Safari 🎤</h2>
+        
+        <button id="startBtn">Safari starten</button>
+
+        <div class="setting">
+            <label>Empfindlichkeit:</label>
+            <input type="range" id="sensitivity" min="10" max="80" value="35">
+        </div>
+
+        <div class="setting">
+            <label>Neues Tier alle:</label>
+            <input type="range" id="spawnRate" min="1" max="300" value="3">
+            <span id="rateValue" style="font-weight: bold; min-width: 60px; text-align: right;">3 Sek</span>
+        </div>
+
+        <div class="setting">
+            <label>Welt wählen:</label>
+            <select id="themeSelect">
+                <option value="savanna">🦁 Savanne</option>
+                <option value="jungle">🌴 Dschungel</option>
+                <option value="ocean">🐠 Korallenriff</option>
+                <option value="space">🚀 Weltraum</option>
+            </select>
+        </div>
+
+        <!-- Live-Lautstärkemesser -->
+        <div class="meter-bg">
+            <div id="volumeBar" class="meter-fill"></div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,207 @@
+* {
+
+    box-sizing: border-box;
+}
+
+body, html {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    font-family: system-ui, sans-serif;
+    background-color: #05050a;
+}
+
+#safari-stage {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    overflow: hidden;
+    transition: background 0.8s ease-in-out;
+}
+
+/* --- KULISSEN & EFFEKTE --- */
+.sun {
+    position: absolute;
+    width: 140px;
+    height: 140px;
+    border-radius: 50%;
+    top: 60px;
+    right: 12%;
+    transition: all 0.8s ease;
+}
+
+/* Wolken mit sanfter Bewegung */
+.cloud {
+    position: absolute;
+    background: rgba(255, 255, 255, 0.65);
+    border-radius: 50px;
+    transition: all 0.8s ease;
+    animation: floatClouds 20s ease-in-out infinite alternate;
+}
+.cloud::before, .cloud::after {
+    content: ''; position: absolute; background: rgba(255, 255, 255, 0.65); border-radius: 50%;
+}
+.cloud-1 { width: 170px; height: 45px; top: 80px; left: 15%; animation-duration: 25s; }
+.cloud-1::before { width: 65px; height: 65px; top: -30px; left: 25px; }
+.cloud-1::after { width: 55px; height: 55px; top: -20px; left: 80px; }
+
+.cloud-2 { width: 220px; height: 55px; top: 140px; right: 25%; animation-duration: 18s; }
+.cloud-2::before { width: 85px; height: 85px; top: -40px; left: 35px; }
+.cloud-2::after { width: 65px; height: 65px; top: -25px; left: 105px; }
+
+@keyframes floatClouds {
+    0% { transform: translateX(-20px); }
+    100% { transform: translateX(20px); }
+}
+
+/* Berge im Hintergrund */
+.back-mountains {
+    position: absolute;
+    bottom: 120px;
+    width: 100%;
+    height: 180px;
+    background-repeat: repeat-x;
+    transition: all 0.8s ease;
+}
+
+/* Der strukturierte Boden */
+.foreground-ground {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    height: 140px;
+    transition: background 0.8s ease;
+    z-index: 4;
+}
+
+/* --- SPEZIALEFFEKTE JE WELT --- */
+.fx-layer {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 2;
+}
+
+/* Lichtstrahlen für den Dschungel */
+.god-rays {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: repeating-linear-gradient(115deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0) 8%, rgba(255,255,255,0.04) 10%, rgba(255,255,255,0) 12%);
+    opacity: 0;
+    transition: opacity 0.8s;
+}
+
+/* Luftblasen für den Ozean */
+.ocean-bubbles { position: absolute; width: 100%; height: 100%; opacity: 0; transition: opacity 0.8s; }
+.bubble { position: absolute; background: rgba(255,255,255,0.25); border: 1px solid rgba(255,255,255,0.4); border-radius: 50%; bottom: -50px; animation: floatUp 6s infinite linear; }
+.b1 { width: 15px; height: 15px; left: 30%; animation-duration: 5s; }
+.b2 { width: 25px; height: 25px; left: 50%; animation-duration: 7s; animation-delay: 2s; }
+.b3 { width: 10px; height: 10px; left: 70%; animation-duration: 4s; animation-delay: 1s; }
+
+@keyframes floatUp {
+    0% { bottom: -50px; transform: translateX(0); opacity: 0; }
+    10% { opacity: 1; }
+    90% { opacity: 1; }
+    100% { bottom: 100%; transform: translateX(50px); opacity: 0; }
+}
+
+/* Sternenfeld für den Weltraum */
+.space-stars {
+    position: absolute; width: 100%; height: 100%; opacity: 0; transition: opacity 0.8s;
+    background-image: radial-gradient(white 1px, transparent 1px), radial-gradient(white 2px, transparent 2px);
+    background-size: 150px 150px, 300px 300px;
+    background-position: 0 0, 40px 60px;
+}
+
+/* --- DSCHUNGEL SPEZIFISCHE GRAFIKEN --- */
+.jungle-tree, .liana { position: absolute; opacity: 0; transition: opacity 0.5s ease-in-out; z-index: 6; }
+.left-tree {
+    left: -40px; bottom: 0; width: 150px; height: 100%;
+    background: linear-gradient(to right, #3a220c, #523318);
+    border-radius: 0 120px 0 0;
+    box-shadow: inset -15px 0 30px rgba(0,0,0,0.4);
+}
+.left-tree::after { content: '🌿'; font-size: 150px; position: absolute; top: -20px; left: 20px; filter: drop-shadow(0 10px 10px rgba(0,0,0,0.3)); }
+.right-tree {
+    right: -40px; bottom: 0; width: 150px; height: 100%;
+    background: linear-gradient(to left, #3a220c, #523318);
+    border-radius: 120px 0 0 0;
+    box-shadow: inset 15px 0 30px rgba(0,0,0,0.4);
+}
+.right-tree::after { content: '🌴'; font-size: 160px; position: absolute; top: -30px; right: 10px; }
+.liana { width: 4px; background: #1e4620; top: 0; transform-origin: top center; animation: swing 4s ease-in-out infinite alternate; }
+.liana::after { content: '🍃'; font-size: 30px; position: absolute; bottom: -15px; left: -13px; }
+.liana-1 { height: 40%; left: 32%; animation-duration: 4.5s; }
+.liana-2 { height: 55%; left: 58%; animation-duration: 3.8s; }
+.liana-3 { height: 30%; left: 78%; animation-duration: 5.2s; }
+@keyframes swing { 0% { transform: rotate(-3deg); } 100% { transform: rotate(3deg); } }
+
+.theme-jungle .jungle-tree, .theme-jungle .liana { opacity: 1; }
+
+
+/* --- ATMOSPHÄRISCHE THEMEN FARBEN --- */
+
+/* 1. Savanne (Cinematic Sunset) */
+.theme-savanna { background: linear-gradient(to bottom, #1b263b 0%, #d94e34 45%, #f39a59 75%); }
+.theme-savanna .sun { background: #ffe169; box-shadow: 0 0 60px #ff7b00, 0 0 120px #ffb700; top: 80px; }
+.theme-savanna .cloud { background: rgba(243, 154, 89, 0.4); }
+.theme-savanna .cloud::before, .theme-savanna .cloud::after { background: rgba(243, 154, 89, 0.4); }
+.theme-savanna .back-mountains { background: radial-gradient(circle at 50% 160px, #6f1d1b 0%, #471211 80%, transparent 80%); background-size: 350px 180px; opacity: 0.8; bottom: 100px; }
+.theme-savanna .foreground-ground { background: linear-gradient(to bottom, #9a7b56 0%, #6c583f 100%); border-top: 4px solid #b3926a; }
+
+/* 2. Dschungel (Deep Mystical Woods) */
+.theme-jungle { background: linear-gradient(to bottom, #041205 0%, #132a13 60%, #061507 100%); }
+.theme-jungle .sun { background: #ff9f1c; box-shadow: 0 0 80px rgba(255,159,28,0.6); top: 30px; }
+.theme-jungle .cloud { opacity: 0.2; }
+.theme-jungle .god-rays { opacity: 1; }
+.theme-jungle .back-mountains { background: radial-gradient(circle at 50% 160px, #143615 0%, #0b1f0c 75%, transparent 75%); background-size: 240px 180px; opacity: 0.9; bottom: 110px; }
+.theme-jungle .foreground-ground { background: linear-gradient(to bottom, #0f321b 0%, #081c0f 100%); border-top: 4px solid #1f502e; }
+
+/* 3. Ozean (Sunken Reef) */
+.theme-ocean { background: linear-gradient(to bottom, #0ea5e9 0%, #0369a1 50%, #0c4a6e 100%); }
+.theme-ocean .sun { background: #fff; box-shadow: 0 0 40px rgba(255,255,255,0.4); top: -20px; width: 200px; height: 60px; border-radius: 50%; filter: blur(10px); opacity: 0.5; }
+.theme-ocean .cloud { opacity: 0; }
+.theme-ocean .ocean-bubbles { opacity: 1; }
+.theme-ocean .back-mountains { background: radial-gradient(circle at 50% 180px, #0284c7 0%, #075985 70%, transparent 70%); background-size: 400px 180px; opacity: 0.5; bottom: 90px; }
+.theme-ocean .foreground-ground { background: linear-gradient(to bottom, #eab308 0%, #ca8a04 100%); border-top: 6px dashed #facc15; } /* Welliger Sandboden */
+
+/* 4. Weltall (Nebula Space) */
+.theme-space { background: linear-gradient(135deg, #020617 0%, #1e1b4b 50%, #030712 100%); }
+.theme-space .sun { background: radial-gradient(circle, #ff007f 0%, #7928ca 60%, transparent 100%); width: 250px; height: 250px; top: -30px; right: 5%; filter: blur(5px); } /* Leuchtende Nebula */
+.theme-space .cloud { opacity: 0; }
+.theme-space .space-stars { opacity: 1; }
+.theme-space .back-mountains { background: repeating-linear-gradient(45deg, #0f172a, #0f172a 15px, #1e1b4b 15px, #1e1b4b 30px); opacity: 0.4; height: 100px; bottom: 120px; }
+.theme-space .foreground-ground { background: linear-gradient(to bottom, #3b0764 0%, #1e1b4b 100%); border-top: 3px solid #a855f7; }
+
+
+/* --- MENÜ OVERLAY --- */
+.control-overlay {
+    position: absolute; top: 20px; left: 20px; background: rgba(10, 10, 15, 0.85); backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.15); padding: 20px; border-radius: 16px; color: white;
+    z-index: 10; width: 280px; box-shadow: 0 20px 40px rgba(0, 0, 0, 0.6);
+}
+.control-overlay h2 { margin: 0 0 15px 0; font-size: 20px; text-align: center; font-weight: 800; letter-spacing: 0.5px; }
+button {
+    width: 100%; padding: 12px; background: #e76f51; color: white; border: none; border-radius: 8px;
+    font-weight: bold; font-size: 15px; cursor: pointer; margin-bottom: 15px; transition: background 0.2s;
+}
+button:hover { background: #f4a261; }
+button:disabled { background: #444; cursor: not-allowed; }
+.setting { display: flex; justify-content: space-between; align-items: center; font-size: 13px; margin-bottom: 12px; }
+select, input[type="range"] { width: 120px; padding: 5px; border-radius: 6px; border: none; background: #222; color: white; }
+.meter-bg { width: 100%; height: 12px; background: rgba(255,255,255,0.1); border-radius: 6px; overflow: hidden; margin-top: 15px; }
+.meter-fill { width: 0%; height: 100%; background: #2a9d8f; transition: width 0.05s linear; }
+.meter-fill.too-loud { background: #e76f51; }
+
+/* --- TIERE --- */
+.animal-spirit {
+    position: absolute; font-size: 85px; user-select: none;
+    transition: transform 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275), opacity 0.8s;
+    filter: drop-shadow(0 8px 12px rgba(0, 0, 0, 0.5));
+    z-index: 5; left: 0;
+}
+.animal-spirit.hidden { opacity: 0; transform: translateY(250px) scale(0.1) !important; }
